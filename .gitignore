@@ -1,0 +1,7 @@
+# Full-size originals: the site only uses the resized copies in images/web/
+images/*
+!images/web/
+
+# macOS / editor clutter
+.DS_Store
+.vscode/

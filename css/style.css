@@ -1,0 +1,371 @@
+:root {
+  --brand-red: #8a1c14;
+  --white: #ffffff;
+  --sidebar-left: 10vw; /* 10% of screen width = 1/5 of the way to the middle */
+  --sidebar-top: 80px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--white);
+  color: var(--brand-red);
+  font-family: "Teachers", sans-serif;
+}
+
+/* ---------- Sidebar / banner ---------- */
+
+.site-header {
+  position: fixed;
+  top: var(--sidebar-top);
+  left: var(--sidebar-left);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9em;
+  width: 115px;
+  height: 156px;
+  padding-left: 18px;
+  background: var(--brand-red);
+  color: var(--white);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.site-nav {
+  margin-top: 70px;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav li + li {
+  margin-top: 18px;
+}
+
+.site-nav a {
+  color: var(--brand-red);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Page content area (to the right of the sidebar) ---------- */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  margin-left: calc(var(--sidebar-left) + 115px + 80px);
+  padding: var(--sidebar-top) 40px 40px 0;
+}
+
+/* ---------- Footer (bottom right of every page) ---------- */
+
+.site-footer {
+  padding: 24px 32px 16px;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.site-footer a {
+  color: var(--brand-red);
+  font-size: 0.8125rem;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Home page ---------- */
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+.feature img {
+  display: block;
+  height: clamp(360px, 58vh, 640px);
+  width: auto;
+}
+
+.feature figcaption {
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  color: rgba(138, 28, 20, 0.55);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* ---------- About page ---------- */
+
+.about {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 44px;
+  padding-right: 10vw;
+}
+
+.about-intro {
+  width: 210px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.about-intro p {
+  margin: 0;
+}
+
+.about-intro p + p {
+  margin-top: 1.5em;
+}
+
+.about-image {
+  display: block;
+  width: clamp(220px, 32vw, 420px);
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  background: #f1ecea; /* shows as a soft box until the photo is added */
+  color: transparent; /* hides the alt text in that box; screen readers still read it */
+}
+
+/* ---------- Portfolio page ---------- */
+
+.portfolio {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 8vw;
+  padding-right: 8vw;
+}
+
+.portfolio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  width: 25vw;
+}
+
+.portfolio-col--left figcaption {
+  text-align: center;
+}
+
+.art-item {
+  margin: 0;
+}
+
+.art-item figcaption {
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.art-item cite {
+  font-style: italic;
+  font-weight: 700;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+}
+
+/* Crops a photo down to just the artwork.
+   --x0 / --y0: where the crop starts (fraction of the photo's width / height)
+   --w: crop width as a fraction of the photo's width
+   aspect-ratio (set inline): shape of the cropped area */
+.art.crop {
+  overflow: hidden;
+}
+
+.art.crop img {
+  width: calc(100% / var(--w));
+  max-width: none;
+  transform: translate(calc(var(--x0) * -100%), calc(var(--y0) * -100%));
+}
+
+/* ---------- Collaboration page ---------- */
+
+.collab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 80px;
+  padding-right: 9vw;
+}
+
+.collab-item {
+  width: 34vw;
+  min-width: 300px;
+}
+
+.collab-item h2 {
+  margin: 0 0 20px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.collab-item h2 a {
+  color: var(--brand-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.collab-item figure {
+  margin: 0;
+}
+
+.collab-item img {
+  display: block;
+  width: 100%;
+}
+
+.collab-item figcaption {
+  margin-top: 6px;
+  color: #888;
+  font-size: 0.75rem;
+}
+
+/* ---------- CV page ---------- */
+
+.cv {
+  padding-left: 20vw;
+}
+
+.cv > * {
+  max-width: 520px;
+}
+
+.cv h1,
+.cv h2 {
+  margin: 0 0 14px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.cv h2 {
+  margin-top: 56px;
+}
+
+.cv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cv-list li + li {
+  margin-top: 18px;
+}
+
+/* ---------- Small screens: stack sidebar above content ---------- */
+
+@media (max-width: 700px) {
+  .site-header {
+    position: static;
+    padding: 24px 16px 0;
+  }
+
+  .site-nav {
+    margin-top: 32px;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 32px 16px;
+  }
+
+  .site-footer {
+    padding: 16px;
+  }
+
+  .feature img {
+    width: calc(100% - 32px);
+    height: auto;
+  }
+
+  .about {
+    flex-direction: column;
+    padding-right: 16px;
+  }
+
+  .about-intro {
+    width: auto;
+    text-align: left;
+  }
+
+  .about-image {
+    width: 100%;
+  }
+
+  .portfolio {
+    flex-direction: column;
+    gap: 48px;
+    padding-right: 16px;
+  }
+
+  .portfolio-col {
+    width: 100%;
+    gap: 48px;
+  }
+
+  .portfolio-col--left figcaption {
+    text-align: left;
+  }
+
+  .collab {
+    align-items: stretch;
+    gap: 48px;
+    padding-right: 16px;
+  }
+
+  .collab-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cv {
+    padding-left: 16px;
+  }
+}
