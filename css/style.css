@@ -171,9 +171,11 @@ main {
 
 .portfolio {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: flex-start;
-  gap: 8vw;
+  align-content: flex-start;
+  gap: 72px 8vw;
   padding-right: 8vw;
 }
 
@@ -186,6 +188,11 @@ main {
 
 .portfolio-col--left figcaption {
   text-align: center;
+}
+
+/* Wide works sit on their own row, spanning both columns */
+.portfolio-wide {
+  width: calc(2 * 25vw + 8vw);
 }
 
 .art-item {
@@ -345,7 +352,8 @@ main {
     padding-right: 16px;
   }
 
-  .portfolio-col {
+  .portfolio-col,
+  .portfolio-wide {
     width: 100%;
     gap: 48px;
   }
